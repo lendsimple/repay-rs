@@ -62,7 +62,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # macOS is left out: hosted macOS runners are often unavailable and the
+        # jobs get cancelled before they start. Add it back once that improves.
+        os: [ubuntu-latest, windows-latest]
         features:
           - --all-features
           - --no-default-features
